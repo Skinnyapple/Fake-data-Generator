@@ -2,14 +2,14 @@ import processing.data.JSONArray;
 import processing.data.JSONObject;
 
 void setup() {
-int numberOfStations = 30;
-int iterations = 4 * 60 * 24; 
+int numberOfStations = 50;
+int iterations = 1 * 1 * 1; 
 JSONArray allData = new JSONArray();
 
 int startTime = millis();
 
 for (int i = 0; i < iterations; i++) {
-for (int j = 0; j < numberOfStations; j++) {
+  for (int j = 0; j < numberOfStations; j++) {
 JSONObject entry = new JSONObject();
 
 ```
@@ -19,8 +19,11 @@ JSONObject entry = new JSONObject();
   entry.setInt("station_id", j);
 
   float temperature = 20 + random(-3, 8);
-  entry.setFloat("temperature_reading", temperature);
-
+  entry.setFloat("temperature", temperature);
+  
+  float humidity = 40 + random(-10, 10);
+  entry.setFloat("humidity", humidity);
+  
   allData.append(entry);
 }
 ```
